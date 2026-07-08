@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GadgetShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <span class="brand-mark">◆</span>
+            <h1>GadgetShop</h1>
+        </div>
+        <nav>
+            <div id="category-nav" class="category-nav"></div>
+            <span id="auth-area">
+                <button class="btn-ghost" onclick="showAuth()">Log in</button>
+            </span>
+            <button class="btn-cart" onclick="toggleCart()">Cart <span id="cart-count" class="cart-badge">0</span></button>
+        </nav>
+    </header>
+
+    <main>
+        <div id="product-list"></div>
+
+        <!-- Product Detail Modal -->
+        <div id="detail-modal" class="modal hidden">
+            <div class="modal-content" id="product-detail"></div>
+        </div>
+
+        <!-- Auth Modal (Login + Register tabs) -->
+        <div id="auth-modal" class="modal hidden">
+            <div class="modal-content auth-content">
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Log in</button>
+                    <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Create account</button>
+                </div>
+
+                <div id="login-form" class="auth-form">
+                    <input type="email" id="login-email" placeholder="Email">
+                    <input type="password" id="login-pass" placeholder="Password">
+                    <p id="login-error" class="form-error hidden"></p>
+                    <button class="btn-primary" onclick="login()">Log in</button>
+                </div>
+
+                <div id="register-form" class="auth-form hidden">
+                    <input type="text" id="register-username" placeholder="Username">
+                    <input type="email" id="register-email" placeholder="Email">
+                    <input type="password" id="register-pass" placeholder="Password (min. 6 characters)">
+                    <p id="register-error" class="form-error hidden"></p>
+                    <button class="btn-primary" onclick="register()">Create account</button>
+                </div>
+
+                <button class="btn-ghost close-btn" onclick="closeModal('auth-modal')">Close</button>
+            </div>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div id="cart-sidebar" class="sidebar hidden">
+            <div class="sidebar-header">
+                <h2>Your cart</h2>
+                <button class="btn-ghost" onclick="toggleCart()">✕</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-summary">
+                <span>Total</span>
+                <span class="cart-total-value">$<span id="cart-total">0</span></span>
+            </div>
+            <button class="btn-primary btn-full" onclick="checkout()">Checkout</button>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
